@@ -1,0 +1,130 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource path="res://scripts/Board.gd" type="Script" id="1"]
+[ext_resource path="res://assets/ui/gameplay/royal_playing_background.png" type="Texture2D" id="2"]
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.012,0.06,0.08,0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62,0.45,0.22,1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+[node name="GameBoard" type="Control"]
+layout_mode=3
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+mouse_filter=0
+script=ExtResource("1")
+[node name="BG" type="TextureRect" parent="."]
+layout_mode=1
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+mouse_filter=2
+texture=ExtResource("2")
+expand_mode=1
+stretch_mode=6
+show_behind_parent=true
+[node name="Title" type="Label" parent="."]
+offset_left=40.0
+offset_top=35.0
+offset_right=680.0
+offset_bottom=90.0
+mouse_filter=2
+theme_override_colors/font_color=Color(0.95,0.78,0.48,1)
+theme_override_font_sizes/font_size=34
+text=""
+horizontal_alignment=1
+[node name="PlayerPanel" type="PanelContainer" parent="."]
+offset_left=55.0
+offset_top=220.0
+offset_right=340.0
+offset_bottom=301.0
+theme_override_styles/panel=SubResource("panel")
+[node name="V" type="VBoxContainer" parent="PlayerPanel"]
+layout_mode=2
+[node name="Name" type="Label" parent="PlayerPanel/V"]
+layout_mode=2
+theme_override_colors/font_color=Color(0.95,0.92,0.84,1)
+theme_override_font_sizes/font_size=26
+text="YOU  •  WHITE"
+horizontal_alignment=1
+[node name="Count" type="Label" parent="PlayerPanel/V"]
+layout_mode=2
+theme_override_colors/font_color=Color(0.95,0.78,0.48,1)
+theme_override_font_sizes/font_size=31
+text=""
+visible=false
+horizontal_alignment=1
+[node name="OpponentPanel" type="PanelContainer" parent="."]
+offset_left=380.0
+offset_top=220.0
+offset_right=665.0
+offset_bottom=301.0
+theme_override_styles/panel=SubResource("panel")
+[node name="V" type="VBoxContainer" parent="OpponentPanel"]
+layout_mode=2
+[node name="Name" type="Label" parent="OpponentPanel/V"]
+layout_mode=2
+theme_override_colors/font_color=Color(0.95,0.92,0.84,1)
+theme_override_font_sizes/font_size=26
+text="COMPUTER"
+horizontal_alignment=1
+[node name="Count" type="Label" parent="OpponentPanel/V"]
+layout_mode=2
+theme_override_colors/font_color=Color(0.95,0.78,0.48,1)
+theme_override_font_sizes/font_size=31
+text=""
+visible=false
+horizontal_alignment=1
+[node name="Status" type="Label" parent="."]
+offset_left=86.0
+offset_top=988.0
+offset_right=634.0
+offset_bottom=1045.0
+mouse_filter=2
+theme_override_colors/font_color=Color(0.98,0.86,0.65,1)
+theme_override_colors/font_shadow_color=Color(0.02,0.01,0.0,0.9)
+theme_override_constants/shadow_offset_x=1
+theme_override_constants/shadow_offset_y=2
+theme_override_font_sizes/font_size=28
+text="Your turn • Place a piece"
+horizontal_alignment=1
+[node name="Restart" type="Button" parent="."]
+offset_left=50.0
+offset_top=1069.0
+offset_right=348.0
+offset_bottom=1192.0
+theme_override_font_sizes/font_size=22
+text=""
+flat=true
+[node name="Back" type="Button" parent="."]
+offset_left=373.0
+offset_top=1069.0
+offset_right=671.0
+offset_bottom=1192.0
+theme_override_font_sizes/font_size=22
+text=""
+flat=true
+[node name="Footer" type="Label" parent="."]
+offset_left=40.0
+offset_top=1190.0
+offset_right=680.0
+offset_bottom=1235.0
+mouse_filter=2
+theme_override_colors/font_color=Color(0.72,0.57,0.32,1)
+theme_override_font_sizes/font_size=16
+text=""
+horizontal_alignment=1
+[node name="AITimer" type="Timer" parent="."]
+wait_time=0.55
+one_shot=true
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="AITimer" to="." method="_on_ai_timer_timeout"]

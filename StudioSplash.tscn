@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b4kw3j6in5afg"]
+
+[ext_resource type="Script" uid="uid://dyqsfpnqnfkqa" path="res://scripts/StudioSplash.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://deecxsrugdnct" path="res://branding/shabir_interactive_logo.png" id="2_logo"]
+
+[node name="StudioSplash" type="Control" unique_id=327095605]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=823663483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StudioLogo" type="TextureRect" parent="." unique_id=929742309]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
